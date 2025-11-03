@@ -102,7 +102,7 @@ export function WorldView({ worldSlug }: WorldViewProps) {
 
           <div className="flex items-center justify-center gap-2 text-sm text-gray-500">
             <span className="inline-block w-3 h-3 rounded-full bg-green-400 animate-pulse" />
-            <span>{completedScenes.size}/{scenes.length} семян собрано</span>
+            <span>{completedScenes.size}/{scenes.length} уроков завершено</span>
           </div>
         </div>
 

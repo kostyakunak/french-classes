@@ -105,7 +105,7 @@ export function IslandMap() {
 
           <div className="mt-8 flex items-center gap-2 text-sm text-gray-500">
             <span className="inline-block w-3 h-3 rounded-full bg-green-400 animate-pulse" />
-            <span>0/10 семян понимания</span>
+            <span>{completedSeeds}/{totalSeeds} уроков завершено</span>
           </div>
         </div>
       </div>
