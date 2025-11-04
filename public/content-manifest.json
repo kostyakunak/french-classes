@@ -1,5 +1,5 @@
 {
-  "version": "2025-11-03T01:32:18.342Z",
+  "version": "2025-11-03T02:20:06.827Z",
   "worlds": [
     {
       "id": "world-moi",
@@ -52,7 +52,113 @@
       "assets": [
         "/assets/lottie/mirror.json",
         "/assets/audio/intro-sprite.mp3"
-      ]
+      ],
+      "data": {
+        "id": "scene-001",
+        "type": "immersion",
+        "order": 1,
+        "lessonId": "lesson-intro",
+        "title": "Le miroir",
+        "story": "Un Parisien ouvre la fenêtre. Le soleil, l'odeur du café, la rue calme. Il se regarde dans le miroir et se demande: comment je me sens aujourd'hui?",
+        "emotionTags": [
+          "fatigué",
+          "heureux",
+          "calme",
+          "content"
+        ],
+        "media": {
+          "lottie": "/assets/lottie/mirror.json",
+          "audioSprite": "/assets/audio/intro-sprite.mp3",
+          "cues": [
+            {
+              "t": [
+                0,
+                2.5
+              ],
+              "text": "Bonjour! Je m'appelle Marie."
+            },
+            {
+              "t": [
+                3,
+                5.5
+              ],
+              "text": "Et toi, comment t'appelles-tu?"
+            },
+            {
+              "t": [
+                6,
+                9
+              ],
+              "text": "Je suis content de te rencontrer!"
+            },
+            {
+              "t": [
+                10,
+                13
+              ],
+              "text": "Je suis content."
+            },
+            {
+              "t": [
+                14,
+                17
+              ],
+              "text": "Je suis fatigué."
+            },
+            {
+              "t": [
+                18,
+                21
+              ],
+              "text": "Je suis triste."
+            },
+            {
+              "t": [
+                22,
+                25
+              ],
+              "text": "Je suis heureux."
+            }
+          ]
+        },
+        "audioQuestion": "Je suis content.",
+        "correctAnswer": "content",
+        "translation": "Я доволен/Я в хорошем настроении",
+        "hints": [
+          {
+            "icon": "💭",
+            "hint": "Écoute et répète après l'audio"
+          },
+          {
+            "icon": "🪞",
+            "hint": "Regarde-toi dans le miroir"
+          }
+        ],
+        "checks": [
+          {
+            "kind": "audio",
+            "target": "intro"
+          },
+          {
+            "kind": "gesture",
+            "target": "wave"
+          }
+        ],
+        "visualGrammar": [
+          {
+            "who": "Je",
+            "verb": "suis",
+            "what": "content",
+            "arrow": "→"
+          }
+        ],
+        "culture": {
+          "title": "Pourquoi «bonjour»?",
+          "text": "En France, on dit «bonjour» même l'après-midi et le soir, jusqu'à ce qu'il fasse nuit noire. C'est une salutation universelle qui montre le respect. Ne pas dire «bonjour» en entrant dans un magasin est considéré comme impoli!",
+          "image": "/assets/images/bonjour-culture.webp"
+        },
+        "successFX": "watercolor-splash"
+      }
     },
     {
       "id": "scene-bonjour-culture",
@@ -60,7 +166,38 @@
       "lessonId": "lesson-bonjour",
       "order": 1,
       "hash": "sha256:601258b98654e656041e72b6dd52d3758773098e7919aec56c2a9f45b2eae141",
-      "assets": []
+      "assets": [],
+      "data": {
+        "id": "scene-bonjour-culture",
+        "type": "culture-minute",
+        "order": 1,
+        "lessonId": "lesson-bonjour",
+        "title": "L'histoire de «Bonjour»",
+        "story": "Imaginez Paris au 12e siècle. Les gens se croisent dans les rues étroites. Un simple «Bon!» suffit. Puis, quelqu'un ajoute «jour» pour souhaiter une «bonne journée». Cette petite addition transforme une simple interjection en un souhait sincère.",
+        "emotionTags": [
+          "chaleur",
+          "poli",
+          "réveil"
+        ],
+        "word": "bonjour",
+        "etymology": "Du latin «bonus» (bon) + «diurnus» (du jour). Au 12e siècle, les Français disaient simplement «bon» en se croisant. L'ajout de «jour» a rendu le salut plus chaleureux et personnel.",
+        "funFact": "Avant le 13e siècle, on disait juste «Bon!» aux gens dans la rue. Le «jour» a été ajouté pour souhaiter littéralement une «bonne journée». Aujourd'hui, ne pas dire «bonjour» en entrant dans un magasin est considéré comme impoli!",
+        "examples": [
+          {
+            "text": "Bonjour, comment allez-vous?",
+            "translation": "Здравствуйте, как дела?"
+          },
+          {
+            "text": "Bonjour Madame, un café s'il vous plaît.",
+            "translation": "Здравствуйте, мадам, кофе, пожалуйста."
+          }
+        ],
+        "culture": {
+          "title": "Le «bonjour» français",
+          "text": "Le «bonjour» n'est pas juste un mot—c'est un rituel. En France, on dit «bonjour» même l'après-midi et le soir, jusqu'à ce qu'il fasse nuit noire. C'est une salutation universelle qui montre le respect.",
+          "image": "/assets/images/bonjour-culture.webp"
+        }
+      }
     },
     {
       "id": "scene-bonjour-dialogue",
@@ -68,7 +205,71 @@
       "lessonId": "lesson-bonjour",
       "order": 2,
       "hash": "sha256:235dd004a8fcf7b69a104c82d58700385a87b5de3503873fb65c0b72d5d172ee",
-      "assets": []
+      "assets": [],
+      "data": {
+        "id": "scene-bonjour-dialogue",
+        "type": "micro-dialogue",
+        "order": 2,
+        "lessonId": "lesson-bonjour",
+        "title": "Au cafe",
+        "story": "Un matin calme. Le serveur sourit. Le parfum du café. Vous entrez dans un café parisien. L'odeur des croissants chauds. Le bruit des tasses. Une atmosphère douce et accueillante.",
+        "emotionTags": [
+          "poli",
+          "doux",
+          "calme"
+        ],
+        "situation": "Vous entrez dans un café parisien le matin. Le serveur vous accueille.",
+        "dialogue": [
+          {
+            "speaker": "serveur",
+            "text": "Bonjour! Installez-vous.",
+            "translation": "Здравствуйте! Присаживайтесь."
+          },
+          {
+            "speaker": "user",
+            "text": "Bonjour!",
+            "translation": "Здравствуйте!"
+          },
+          {
+            "speaker": "serveur",
+            "text": "Qu'est-ce que je vous sers?",
+            "translation": "Что вам принести?"
+          }
+        ],
+        "userPrompt": "Comment repondez-vous?",
+        "responses": [
+          {
+            "text": "Un cafe, s'il vous plait.",
+            "translation": "Кофе, пожалуйста.",
+            "correct": true
+          },
+          {
+            "text": "Je veux cafe.",
+            "translation": "Я хочу кофе.",
+            "correct": false,
+            "feedback": "En français poli, on dit «Un café, s'il vous plaît» ou «Je voudrais un café»."
+          },
+          {
+            "text": "Donne-moi un cafe.",
+            "translation": "Дай мне кофе.",
+            "correct": false,
+            "feedback": "C'est trop direct! On utilise «s'il vous plaît» pour être poli."
+          }
+        ],
+        "visualGrammar": [
+          {
+            "who": "Je",
+            "verb": "voudrais",
+            "what": "un café",
+            "arrow": "→"
+          }
+        ],
+        "culture": {
+          "title": "Politesse au café",
+          "text": "Dans un café français, on dit toujours «bonjour» en entrant et «merci, au revoir» en partant. Le serveur est respecté—on dit «Monsieur» ou «Madame» et on utilise «s'il vous plaît» pour toute demande.",
+          "image": "/assets/images/cafe-politesse.webp"
+        }
+      }
     },
     {
       "id": "scene-bonjour-echo",
@@ -76,7 +277,50 @@
       "lessonId": "lesson-bonjour",
       "order": 3,
       "hash": "sha256:b9bd6599a25986c5a7d5daf36905223526595995185821568e7688824ab4c89b",
-      "assets": []
+      "assets": [],
+      "data": {
+        "id": "scene-bonjour-echo",
+        "type": "echo-auditif",
+        "order": 3,
+        "lessonId": "lesson-bonjour",
+        "title": "Sons du matin",
+        "story": "Fermez les yeux. Écoutez. Le bruit des tasses qui s'entrechoquent. Le sifflement de la machine à café. Des voix douces qui parlent. L'odeur du café fraîchement moulu. Où êtes-vous?",
+        "audio": "/assets/audio/cafe-morning.mp3",
+        "description": "Fermez les yeux. Écoutez. Où êtes-vous?",
+        "emotionTags": [
+          "calme",
+          "chaleur",
+          "matin",
+          "joyeux"
+        ],
+        "contextOptions": [
+          {
+            "text": "Dans un café parisien le matin",
+            "emotion": "matin",
+            "correct": true
+          },
+          {
+            "text": "Dans le métro aux heures de pointe",
+            "emotion": "stress",
+            "correct": false
+          },
+          {
+            "text": "Dans un parc sous la pluie",
+            "emotion": "pluie",
+            "correct": false
+          },
+          {
+            "text": "À la maison le soir",
+            "emotion": "soir",
+            "correct": false
+          }
+        ],
+        "culture": {
+          "title": "Le café français",
+          "text": "Le café en France est plus qu'une boisson—c'est un rituel social. On prend le temps de s'asseoir, de regarder, d'écouter. Le matin, les cafés parisiens bourdonnent de conversations douces et de l'odeur du café frais.",
+          "image": "/assets/images/cafe-morning.webp"
+        }
+      }
     }
   ],
   "assets": {

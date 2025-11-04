@@ -11,12 +11,37 @@ export const SceneType = z.enum([
   "association-sensorielle"
 ]);
 
+// Общие опциональные поля для всех типов сцен
+const commonFields = {
+  // Микросюжет сцены - создает "мультфильм" в голове
+  story: z.string().optional(),
+  
+  // Эмоциональные теги для ассоциаций
+  emotionTags: z.array(z.string()).optional(),
+  
+  // Культурная карточка (мини-факт)
+  culture: z.object({
+    title: z.string(),
+    text: z.string(),
+    image: z.string().optional()
+  }).optional(),
+  
+  // Визуальная грамматика (кто → глагол → что)
+  visualGrammar: z.array(z.object({
+    who: z.string(),
+    verb: z.string(),
+    what: z.string().optional(),
+    arrow: z.string().optional().default("→")
+  })).optional()
+};
+
 const base = z.object({
   id: z.string().min(1),
   type: SceneType,
   order: z.number().int().nonnegative(),
   lessonId: z.string().min(1),
-  title: z.string().optional()
+  title: z.string().optional(),
+  ...commonFields
 });
 
 export const ImmersionScene = base.extend({
@@ -33,7 +58,11 @@ export const ImmersionScene = base.extend({
   }),
   hints: z.array(z.object({ icon: z.string(), hint: z.string() })).optional(),
   checks: z.array(z.object({ kind: z.string(), target: z.string() })).optional(),
-  successFX: z.string().optional()
+  successFX: z.string().optional(),
+  // Для заданий на аудирование: какое аудио слушать и какой правильный ответ
+  audioQuestion: z.string().optional(), // текст из cues, который нужно распознать
+  correctAnswer: z.string().optional(), // правильный ответ (например, "content", "fatigué")
+  translation: z.string().optional() // перевод услышанного текста
 });
 
 export const VisualRecallScene = base.extend({

@@ -1,24 +1,95 @@
 import { useEffect, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { supabase, type World } from '../lib/supabase';
+import { getCurrentUser } from '../lib/auth';
 
 export function IslandMap() {
   const [worlds, setWorlds] = useState<World[]>([]);
   const [hoveredIsland, setHoveredIsland] = useState<string | null>(null);
+  const [completedSeeds, setCompletedSeeds] = useState(0);
+  const [totalSeeds, setTotalSeeds] = useState(0);
 
   useEffect(() => {
     loadWorlds();
+    loadProgress();
   }, []);
 
   async function loadWorlds() {
-    const { data } = await supabase
-      .from('worlds')
-      .select('*')
-      .order('order')
-      .maybeSingle();
+    try {
+      const { data } = await supabase
+        .from('worlds')
+        .select('*')
+        .order('order');
 
-    if (data) {
-      setWorlds([data]);
+      if (data && data.length > 0) {
+        setWorlds(data);
+      } else {
+        // Fallback to manifest
+        try {
+          const res = await fetch('/content-manifest.json');
+          const manifest = await res.json();
+          if (manifest.worlds) {
+            setWorlds(manifest.worlds);
+          }
+        } catch (e) {
+          console.warn('Failed to load worlds from manifest:', e);
+        }
+      }
+    } catch (error) {
+      console.warn('Failed to load worlds from Supabase, trying manifest:', error);
+      try {
+        const res = await fetch('/content-manifest.json');
+        const manifest = await res.json();
+        if (manifest.worlds) {
+          setWorlds(manifest.worlds);
+        }
+      } catch (e) {
+        console.warn('Failed to load worlds from manifest:', e);
+      }
+    }
+  }
+
+  async function loadProgress() {
+    try {
+      // Try to load from content-manifest.json first
+      const res = await fetch('/content-manifest.json');
+      const manifest = await res.json();
+      const totalScenes = manifest.scenes?.length || 0;
+      setTotalSeeds(totalScenes);
+
+      // Try to load completed scenes from Supabase
+      const user = await getCurrentUser();
+      if (user && supabase) {
+        try {
+          const { data: progress } = await supabase
+            .from('user_progress')
+            .select('scene_id')
+            .eq('user_id', user.id);
+
+          if (progress) {
+            setCompletedSeeds(progress.length);
+            return;
+          }
+        } catch (e) {
+          console.warn('Failed to load progress from Supabase:', e);
+        }
+      }
+
+      // Fallback to localStorage
+      try {
+        const stored = localStorage.getItem('scene_progress');
+        if (stored) {
+          const progress = JSON.parse(stored);
+          const completed = Object.keys(progress).filter(
+            (sceneId) => progress[sceneId]?.stars > 0
+          ).length;
+          setCompletedSeeds(completed);
+        }
+      } catch (e) {
+        console.warn('Failed to load progress from localStorage:', e);
+      }
+    } catch (error) {
+      console.warn('Failed to load progress:', error);
     }
   }
 
@@ -39,7 +110,17 @@ export function IslandMap() {
         </div>
 
         <div className="flex flex-col items-center gap-8 mt-16">
-          {worlds.map((world, index) => (
+          {worlds.map((world, index) => {
+            // Default color palette if not provided
+            const palette = (world as any).color_palette || {
+              primary: '#4A90E2',
+              secondary: '#7B68EE',
+              accent: '#50C878'
+            };
+            const titleFr = (world as any).title_fr || world.title || world.slug;
+            const titleRu = (world as any).title_ru || world.title || '';
+            
+            return (
             <button
               key={world.id}
               onClick={() => handleIslandClick(world.slug)}
@@ -53,11 +134,11 @@ export function IslandMap() {
               <div
                 className="relative w-80 h-80 rounded-full transition-all duration-700 ease-out"
                 style={{
-                  background: `radial-gradient(circle at 30% 30%, ${world.color_palette.primary}40, ${world.color_palette.secondary}30, ${world.color_palette.accent}20)`,
+                  background: `radial-gradient(circle at 30% 30%, ${palette.primary}40, ${palette.secondary}30, ${palette.accent}20)`,
                   transform: hoveredIsland === world.id ? 'scale(1.05) translateY(-8px)' : 'scale(1)',
                   boxShadow: hoveredIsland === world.id
-                    ? `0 20px 60px ${world.color_palette.primary}30, inset 0 0 60px ${world.color_palette.secondary}20`
-                    : `0 10px 40px ${world.color_palette.primary}20, inset 0 0 40px ${world.color_palette.secondary}15`,
+                    ? `0 20px 60px ${palette.primary}30, inset 0 0 60px ${palette.secondary}20`
+                    : `0 10px 40px ${palette.primary}20, inset 0 0 40px ${palette.secondary}15`,
                   filter: 'blur(1px)',
                 }}
               >
@@ -65,7 +146,7 @@ export function IslandMap() {
                   <div
                     className="absolute inset-0 opacity-30"
                     style={{
-                      background: `radial-gradient(circle at 70% 40%, ${world.color_palette.accent}60 0%, transparent 50%)`,
+                      background: `radial-gradient(circle at 70% 40%, ${palette.accent}60 0%, transparent 50%)`,
                       animation: 'breathe 4s ease-in-out infinite'
                     }}
                   />
@@ -76,7 +157,7 @@ export function IslandMap() {
                 <Sparkles
                   className="w-12 h-12 mb-4 transition-transform duration-500"
                   style={{
-                    color: world.color_palette.primary,
+                    color: palette.primary,
                     transform: hoveredIsland === world.id ? 'rotate(20deg) scale(1.2)' : 'rotate(0deg) scale(1)',
                     filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.1))'
                   }}
@@ -88,11 +169,13 @@ export function IslandMap() {
                     textShadow: '0 2px 4px rgba(255,255,255,0.5)'
                   }}
                 >
-                  {world.title_fr}
+                  {titleFr}
                 </h2>
-                <p className="text-sm font-light text-gray-700">
-                  {world.title_ru}
-                </p>
+                {titleRu && (
+                  <p className="text-sm font-light text-gray-700">
+                    {titleRu}
+                  </p>
+                )}
               </div>
 
               <div
@@ -101,7 +184,8 @@ export function IslandMap() {
                 Начать путешествие
               </div>
             </button>
-          ))}
+            );
+          })}
 
           <div className="mt-8 flex items-center gap-2 text-sm text-gray-500">
             <span className="inline-block w-3 h-3 rounded-full bg-green-400 animate-pulse" />

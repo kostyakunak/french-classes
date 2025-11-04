@@ -153,7 +153,8 @@ async function main() {
           lessonId: scene.lessonId,
           order: scene.order,
           hash: `sha256:${contentHash}`,
-          assets: [...assets]
+          assets: [...assets],
+          data: scene // Include full scene data for easier loading
         });
       }
     }
